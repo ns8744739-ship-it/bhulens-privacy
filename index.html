@@ -3,156 +3,341 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — BhuLens (RudraGrid Technologies)</title>
-  <meta name="description" content="Official Privacy Policy for BhuLens — Smart Vision for Every Land, published by RudraGrid Technologies." />
+  <title>BhuLens Privacy Centre — Official Privacy Policy</title>
+  <meta name="description" content="Official Privacy Centre and Privacy Policy for BhuLens (com.khetrekha.app) — Geospatial Cadastral Overlay, GPS Land Measurement, and Revenue Reference Utility." />
   <style>
     :root {
-      --bg-primary: #0b1410;
-      --bg-card: #11211b;
-      --bg-accent: #162c24;
-      --border-subtle: #1f3d32;
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --brand-emerald: #10b981;
-      --brand-teal: #5eead4;
-      --warn-amber: #f59e0b;
-      --warn-bg: rgba(245, 158, 11, 0.1);
+      color-scheme: light;
+      --bg-ivory: #f5f3ec;
+      --surface-card: #fffefa;
+      --surface-elevated: #eae6dc;
+      --border-subtle: #d8d2c4;
+      --text-slate: #252d35;
+      --text-secondary: #4a555e;
+      --text-muted: #5c6770;
+      --sage: #356348;
+      --sage-bg: #e5eee8;
+      --sage-border: rgba(53, 99, 72, 0.32);
+      --gold: #b69a5b;
+      --gold-text: #7a6334;
+      --gold-bg: #f6efde;
+      --gold-border: rgba(182, 154, 91, 0.45);
+      --warn-text: #6b4512;
+      --warn-bg: #fdf5e4;
+      --warn-border: #c9973e;
+      --shadow-sm: 0 2px 10px rgba(37, 45, 53, 0.05);
+      --shadow-md: 0 8px 24px rgba(37, 45, 53, 0.07);
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-slate);
       line-height: 1.68;
-      padding: 24px 16px 64px;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 860px;
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--text-slate);
+      color: var(--surface-card);
+      padding: 10px 16px;
+      border-radius: 0 0 8px 0;
+      font-weight: 600;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 0; }
+    .topbar {
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    header {
-      background: linear-gradient(135deg, #0f2920 0%, #11211b 100%);
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-slate);
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--gold-text);
+      font-weight: 600;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .pill-link.sage {
+      background: var(--sage-bg);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
+    }
+    .pill-link.sage:hover { background: #d8e7de; }
+    .pill-link.gold {
+      background: var(--gold-bg);
+      color: var(--gold-text);
+      border: 1px solid var(--gold-border);
+    }
+    .pill-link.gold:hover { background: #efe4ca; }
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 960px) {
+      .page-shell {
+        grid-template-columns: 260px minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+    .toc-nav {
+      background: var(--surface-card);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 28px 24px;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
     }
-    .badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--brand-teal);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+    @media (min-width: 960px) {
+      .toc-nav {
+        position: sticky;
+        top: 78px;
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+      }
+    }
+    .toc-heading {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-text);
+      margin-bottom: 10px;
+    }
+    .toc-list {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+    }
+    .toc-list a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc-list a:hover, .toc-list a:focus-visible {
+      background: var(--sage-bg);
+      color: var(--sage);
+      outline: none;
+    }
+    main { min-width: 0; }
+    .hero {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--gold);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--sage-bg);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
       border-radius: 999px;
       padding: 4px 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 0.76rem;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
       margin-bottom: 12px;
     }
-    h1 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+      display: inline-block;
     }
-    .subtitle {
-      font-size: 1.02rem;
-      color: var(--brand-teal);
-      font-weight: 500;
-      margin-bottom: 16px;
+    h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-slate);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
     }
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
       padding-top: 16px;
       border-top: 1px solid var(--border-subtle);
-      font-size: 0.88rem;
-      color: var(--text-secondary);
     }
-    .meta-item strong {
-      display: block;
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .disclaimer-box {
-      background: var(--warn-bg);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-left: 4px solid var(--warn-amber);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 24px;
-    }
-    .disclaimer-box h2 {
-      color: #fde68a;
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-    }
-    .disclaimer-box p {
-      color: #fef3c7;
-      font-size: 0.94rem;
-    }
-    section {
-      background-color: var(--bg-card);
+    .meta-card {
+      background: var(--bg-ivory);
       border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+    .meta-card strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-text);
+      margin-bottom: 2px;
+    }
+    .disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--gold);
       border-radius: 14px;
-      padding: 24px;
+      padding: 18px 20px;
       margin-bottom: 20px;
     }
-    h2 {
-      font-size: 1.25rem;
+    .disclaimer h2 {
+      font-size: 1.02rem;
+      color: var(--warn-text);
+      margin-bottom: 6px;
+    }
+    .disclaimer p {
+      font-size: 0.93rem;
+      color: var(--warn-text);
+    }
+    section {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 84px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold-text);
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 1.24rem;
+      font-weight: 750;
+      color: var(--text-slate);
+      line-height: 1.3;
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
     h3 {
       font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--brand-teal);
-      margin-top: 16px;
-      margin-bottom: 8px;
+      font-weight: 700;
+      color: var(--sage);
+      margin: 16px 0 8px;
     }
     p {
       color: var(--text-secondary);
-      margin-bottom: 12px;
       font-size: 0.96rem;
+      margin-bottom: 12px;
     }
-    p:last-child {
-      margin-bottom: 0;
-    }
-    ul {
+    p:last-child { margin-bottom: 0; }
+    ul, ol {
       margin: 8px 0 14px 20px;
       color: var(--text-secondary);
       font-size: 0.95rem;
     }
-    li {
-      margin-bottom: 8px;
-    }
+    li { margin-bottom: 8px; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background-color: var(--bg-accent);
-      color: var(--brand-teal);
-      padding: 2px 6px;
+      background: var(--surface-elevated);
+      color: var(--text-slate);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
       border-radius: 5px;
-      font-size: 0.86rem;
+      font-size: 0.85em;
     }
+    .status-chip {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+    .chip-verified { background: var(--sage-bg); color: var(--sage); border: 1px solid var(--sage-border); }
+    .chip-conditional { background: var(--gold-bg); color: var(--gold-text); border: 1px solid var(--gold-border); }
+    .chip-unverified { background: var(--surface-elevated); color: var(--text-muted); border: 1px solid var(--border-subtle); }
     .table-wrap {
       overflow-x: auto;
-      margin-top: 12px;
-      margin-bottom: 8px;
+      margin: 12px 0 8px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
     }
     table {
       width: 100%;
@@ -161,229 +346,365 @@
     }
     th, td {
       text-align: left;
-      padding: 11px 12px;
+      padding: 11px 13px;
       border-bottom: 1px solid var(--border-subtle);
       vertical-align: top;
     }
+    tr:last-child td { border-bottom: none; }
     th {
-      background-color: var(--bg-accent);
-      color: #ffffff;
-      font-weight: 600;
+      background: var(--bg-ivory);
+      color: var(--text-slate);
+      font-weight: 700;
+      font-size: 0.84rem;
     }
-    td {
-      color: var(--text-secondary);
-    }
+    td { color: var(--text-secondary); }
     a {
-      color: var(--brand-teal);
+      color: var(--sage);
       text-decoration: underline;
       text-underline-offset: 3px;
+      font-weight: 500;
     }
-    a:hover {
-      color: #ffffff;
+    a:hover { color: var(--gold-text); }
+    .callout {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--sage);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-size: 0.93rem;
     }
     footer {
       text-align: center;
-      padding-top: 20px;
+      padding: 24px 12px 8px;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 8px;
     }
-    footer p {
-      color: var(--text-muted);
-      margin-bottom: 4px;
+    footer p { color: var(--text-muted); font-size: 0.86rem; margin-bottom: 4px; }
+    @media (max-width: 600px) {
+      .hero, section { padding: 20px 16px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">Official Privacy Policy</span>
-      <h1>BhuLens — Smart Vision for Every Land</h1>
-      <p class="subtitle">Geospatial Cadastral Overlay, GPS Land Measurement &amp; Revenue Reference Utility</p>
-      <div class="meta-grid">
-        <div class="meta-item">
-          <strong>Application Name</strong>
-          BhuLens (Package ID: <code>com.khetrekha.app</code>)
-        </div>
-        <div class="meta-item">
-          <strong>Publisher / Parent Company</strong>
-          RudraGrid Technologies
-        </div>
-        <div class="meta-item">
-          <strong>Founder &amp; Lead Developer</strong>
-          Rudransh Pratap Singh
-        </div>
-        <div class="meta-item">
-          <strong>Effective &amp; Last Updated</strong>
-          November 18, 2026
-        </div>
-      </div>
-    </header>
+  <a class="skip-link" href="#main-content">Skip to privacy policy content</a>
 
-    <div class="disclaimer-box" role="note" aria-label="Government Non-Affiliation Disclaimer">
-      <h2>Important Government Non-Affiliation &amp; Public Data Source Disclaimer</h2>
-      <p>
-        <strong>BhuLens is an independent private application developed and published by RudraGrid Technologies and is NOT affiliated with, endorsed by, sponsored by, or connected to the Government of Uttar Pradesh, the Board of Revenue (राजस्व परिषद, उत्तर प्रदेश), or any central, state, or local government entity.</strong>
-        Publicly accessible cadastral parcel maps and land record references displayed or linked within this application are retrieved directly from official public portals (<a href="https://upbhunaksha.gov.in" target="_blank" rel="noopener noreferrer">https://upbhunaksha.gov.in</a> and <a href="https://upbhulekh.gov.in" target="_blank" rel="noopener noreferrer">https://upbhulekh.gov.in</a>) solely for user convenience and informational field visualization. BhuLens does not alter official land records and does not provide certified legal land title documents.
-      </p>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-lockup" href="index.html" aria-label="BhuLens Privacy Centre home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7a6334" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+            <path d="M9 4v16M4 12h16M15 4v8"></path>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">BhuLens</span><br />
+          <span class="brand-sub">Privacy Centre</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <a class="pill-link sage" href="account-deletion.html">Account &amp; Data Deletion</a>
+        <a class="pill-link gold" href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a>
+      </div>
     </div>
+  </div>
 
-    <section>
-      <h2>1. Overview &amp; Privacy Commitment</h2>
-      <p>
-        RudraGrid Technologies (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) built <strong>BhuLens</strong> with local-first features. Map tiles, selected parcel lookups, optional account functions, purchases, and user-submitted Beta reports can involve off-device processing. Core map inspection, GPS field walks, and manual boundary measurements do not require account registration, but map and lookup requests may transmit geographic data to the selected map or public-data service.
-      </p>
-      <p>
-        <strong>Data not requested by a dedicated app feature:</strong> The inspected app source has no Aadhaar/PAN, contact-book, call-log, SMS, microphone, camera-capture, or advertising-ID feature. The app does allow an eligible Beta tester to select and upload an image with a report. Payment credentials are handled by Google Play, not collected by the app or publisher backend. No direct advertising, Firebase Analytics, or Crashlytics app dependency was found in the inspected declarations; this does not establish that third-party map or identity SDKs perform no provider-side processing.
-      </p>
-    </section>
+  <div class="page-shell">
+    <nav class="toc-nav" aria-label="Privacy Policy Sections">
+      <p class="toc-heading">Privacy Sections</p>
+      <ul class="toc-list">
+        <li><a href="#data-collection">1. Data Collection</a></li>
+        <li><a href="#location-maps">2. Location &amp; Map Services</a></li>
+        <li><a href="#google-signin">3. Google Sign-In</a></li>
+        <li><a href="#fcm-notifications">4. FCM Notifications</a></li>
+        <li><a href="#storage-processing">5. Local Storage &amp; Cloud Processing</a></li>
+        <li><a href="#beta-diagnostics">6. Beta Reports &amp; Diagnostics</a></li>
+        <li><a href="#play-billing">7. Google Play Billing</a></li>
+        <li><a href="#advertising-ump">8. Advertising &amp; UMP Consent</a></li>
+        <li><a href="#third-party">9. Third-Party Services</a></li>
+        <li><a href="#security">10. Security</a></li>
+        <li><a href="#retention-deletion">11. Retention &amp; Account Deletion</a></li>
+        <li><a href="#privacy-rights">12. User Privacy Rights</a></li>
+        <li><a href="#contact">13. Contact &amp; Grievance Handling</a></li>
+      </ul>
+    </nav>
 
-    <section>
-      <h2>2. Android Device Permissions We Request &amp; Why</h2>
-      <p>BhuLens declares only the minimum Android permissions required for geospatial mapping, field surveying, and optional Google Play subscriptions:</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Android Permission</th>
-              <th>Purpose &amp; Runtime Behavior</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>android.permission.ACCESS_FINE_LOCATION</code><br/><code>android.permission.ACCESS_COARSE_LOCATION</code></td>
-              <td>Used <strong>only in the foreground while you actively use the app</strong> to center the map on your current field position and record GPS vertices when you explicitly start a GPS land survey walk. BhuLens does <strong>not</strong> request background location access (<code>ACCESS_BACKGROUND_LOCATION</code>) and never tracks your location when the app is closed.</td>
-            </tr>
-            <tr>
-              <td><code>android.permission.INTERNET</code><br/><code>android.permission.ACCESS_NETWORK_STATE</code></td>
-              <td>Used for map tiles and user-selected parcel/geospatial requests to public data services, Google identity sign-in, Google Play Billing, and optional publisher-backend requests. The inspected Esri identify branch is not invoked through its current UI caller. App-authored release API endpoints use HTTPS; this does not independently verify every provider SDK's internal network traffic.</td>
-            </tr>
-            <tr>
-              <td><code>com.android.vending.BILLING</code></td>
-              <td>The public client initializes Google Play Billing and contains product-query, restore, and purchase UI flows. Backend purchase verification is separately gated by <code>PLAY_BILLING_ENABLED</code>, whose checked-in default is <code>false</code>; the production runtime value is unverified. The current owner decision keeps the UI unchanged and defers billing readiness. A purchase may therefore fail server verification while the gate is false.</td>
-            </tr>
-          </tbody>
-        </table>
+    <main id="main-content">
+      <header class="hero">
+        <span class="hero-badge"><span class="status-dot" aria-hidden="true"></span> Official BhuLens Privacy Policy</span>
+        <h1>BhuLens Privacy Centre</h1>
+        <p class="hero-subtitle">Transparent, source-verified privacy documentation for the BhuLens Android application — Smart Vision for Every Land.</p>
+        <div class="meta-grid">
+          <div class="meta-card">
+            <strong>Application</strong>
+            BhuLens (<code>com.khetrekha.app</code>)
+          </div>
+          <div class="meta-card">
+            <strong>Privacy Contact</strong>
+            <a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a>
+          </div>
+          <div class="meta-card">
+            <strong>Effective &amp; Last Updated</strong>
+            December 11, 2026
+          </div>
+          <div class="meta-card">
+            <strong>Account Deletion</strong>
+            <a href="account-deletion.html">View deletion page &rarr;</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="disclaimer" role="note" aria-label="Government Non-Affiliation Disclaimer">
+        <h2>Independent Private Application — No Government Affiliation</h2>
+        <p>
+          <strong>BhuLens is an independent private application and is NOT affiliated with, endorsed by, sponsored by, or connected to the Government of Uttar Pradesh, the Board of Revenue (राजस्व परिषद, उत्तर प्रदेश), or any central, state, or local government entity.</strong>
+          Publicly accessible cadastral parcel overlays and land record references displayed or linked in BhuLens are retrieved from public official portals (<a href="https://upbhunaksha.gov.in" target="_blank" rel="noopener noreferrer">upbhunaksha.gov.in</a> and <a href="https://upbhulekh.gov.in" target="_blank" rel="noopener noreferrer">upbhulekh.gov.in</a>) solely for user convenience and informational field visualization. BhuLens does not alter official land records and does not issue certified legal land title documents.
+        </p>
       </div>
-      <p>
-        <strong>No Broad Storage Permissions:</strong> BhuLens does not request <code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>, or <code>MANAGE_EXTERNAL_STORAGE</code>. When you export a PDF Survey Report, KML, GPX, DXF, or GeoJSON file, it is generated inside the app&rsquo;s private sandbox directory and shared only when you explicitly invoke the Android system share sheet via <code>androidx.core.content.FileProvider</code>.
-      </p>
-    </section>
 
-    <section>
-      <h2>3. Information Stored Locally on Your Device vs. Transmitted Over HTTPS</h2>
+      <section id="data-collection">
+        <span class="section-tag">Section 01</span>
+        <h2>1. Data Collection</h2>
+        <p>
+          BhuLens is designed with local-first geospatial tools. Core map inspection, GPS field walks, and manual boundary measurement work without creating an account. Off-device processing occurs only when you load map tiles, request public cadastral/parcel data, sign in with Google, receive announcement notifications, submit Beta reports, or interact with optional billing or consent flows.
+        </p>
+        <p>
+          To keep this policy accurate against the inspected Android and backend source code, each behavior below is distinguished as:
+          <span class="status-chip chip-verified">Verified in source</span>
+          <span class="status-chip chip-conditional">Conditional / feature-gated</span>
+          <span class="status-chip chip-unverified">Unverified deployment or SDK detail</span>
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Android Permission</th>
+                <th>Verified Purpose &amp; Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ACCESS_FINE_LOCATION</code><br /><code>ACCESS_COARSE_LOCATION</code></td>
+                <td><span class="status-chip chip-verified">Verified</span> Foreground-only GPS centering and user-initiated field-walk vertex recording. BhuLens does <strong>not</strong> declare <code>ACCESS_BACKGROUND_LOCATION</code> and stops <code>LocationManager</code> updates when the app enters the background.</td>
+              </tr>
+              <tr>
+                <td><code>INTERNET</code><br /><code>ACCESS_NETWORK_STATE</code></td>
+                <td><span class="status-chip chip-verified">Verified</span> Map tiles, public cadastral/RoR lookups, optional Google Sign-In, FCM notifications, Google Play Billing, and optional BhuLens backend API calls.</td>
+              </tr>
+              <tr>
+                <td><code>POST_NOTIFICATIONS</code></td>
+                <td><span class="status-chip chip-conditional">Conditional (Android 13+)</span> Runtime permission for displaying announcement and alert notifications on channel <code>bhulens_announcements</code>.</td>
+              </tr>
+              <tr>
+                <td><code>com.android.vending.BILLING</code></td>
+                <td><span class="status-chip chip-conditional">Conditional</span> Declared for Google Play Billing Library v7; backend verification is gated by <code>PLAY_BILLING_ENABLED</code> (default <code>false</code> in checked-in config).</td>
+              </tr>
+              <tr>
+                <td><code>AD_ID</code> / <code>ACCESS_ADSERVICES_*</code></td>
+                <td><span class="status-chip chip-conditional">SDK-merged</span> Merged by the Google Mobile Ads SDK declaration; active ad loading in Public builds is gated by <code>ADMOB_ADS_ENABLED</code> (see Section 8).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Data not requested by dedicated BhuLens features:</strong> The inspected app source has no Aadhaar/PAN, contact-book, call-log, SMS, microphone, or camera-capture feature. BhuLens does not declare broad external storage permissions (<code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>, or <code>MANAGE_EXTERNAL_STORAGE</code>). Payment credentials (cards, UPI, bank accounts) are handled by Google Play, not collected by BhuLens.
+        </p>
+      </section>
 
-      <h3>3.1 Local On-Device Data</h3>
-      <p>The following data is stored exclusively inside your device&rsquo;s private application sandbox:</p>
-      <ul>
-        <li><strong>Local SQLite Database (<code>khetrekha.db</code>):</strong> Saved revenue village bookmarks (<code>villages</code> table), cadastral overlay alignment parameters (<code>cadastral_overlays</code> table), and your user-traced manual boundary polygons, vertices, and area calculations (<code>boundary_measurements</code> table).</li>
-        <li><strong>Map &amp; WMS Tile Cache:</strong> Temporarily cached cadastral raster tiles and composite overlays stored in the app&rsquo;s private cache directory for fast offline/low-connectivity field viewing.</li>
-        <li><strong>Local preferences and credentials:</strong> Language/map preferences and local account state are kept in app storage. Authentication/session credentials use AndroidX Security Crypto and Android Keystore-backed APIs when the secure-storage path is available. The Room SQLite database itself is not encrypted by Room.</li>
-        <li><strong>Backup settings:</strong> The app source sets <code>android:allowBackup="false"</code> and defines data-extraction exclusions. This is a source configuration statement, not a guarantee about every device/OEM transfer path.</li>
-        <li><strong>Survey and saved data:</strong> Manually created boundary points/measurements and saved village/overlay data are stored locally; the inspected app/backend code does not implement cloud sync for those survey records.</li>
-      </ul>
+      <section id="location-maps">
+        <span class="section-tag">Section 02</span>
+        <h2>2. Location &amp; Map Services</h2>
+        <ul>
+          <li><strong>Foreground GPS:</strong> <span class="status-chip chip-verified">Verified</span> When location permission is granted, <code>LocationTracker</code> receives foreground GPS/network fixes to show your position on the map and record vertices during an active field walk. Location listeners are unregistered in <code>MainActivity.onPause()</code>.</li>
+          <li><strong>Map &amp; Cadastral Requests:</strong> <span class="status-chip chip-verified">Verified</span> Displaying satellite/hybrid/road maps and querying cadastral parcels transmits viewport coordinates, bounding boxes, and selected administrative/plot codes to Google Maps SDK endpoints and public Uttar Pradesh land-record portals (such as <code>upbhunaksha.gov.in</code> and <code>upbhulekh.gov.in</code>).</li>
+          <li><strong>Additional Map Endpoints in Source:</strong> <span class="status-chip chip-conditional">Conditional</span> Source code also references Esri, OpenStreetMap, and OpenTopoMap endpoints depending on selected map/metadata tools. Provider-side retention and SDK telemetry are governed by each provider and are <span class="status-chip chip-unverified">Unverified</span> from app source alone.</li>
+        </ul>
+      </section>
 
-      <h3>3.2 Data That May Leave the Device</h3>
-      <ul>
-        <li><strong>Maps and public cadastral lookup:</strong> Map rendering and user-selected parcel/plot lookups can transmit map coordinates, viewport/bounds, administrative codes, plot identifiers, and related query values to Google Maps/map endpoints and public Uttar Pradesh cadastral services, including <code>upbhunaksha.gov.in</code>. These transfers support map display and parcel lookup. The app code also contains other map-provider endpoints; the exact provider path depends on the selected map layer and release configuration. The inspected Esri identify caller currently takes a path that does not invoke its Esri request. Provider-side retention and SDK telemetry are not established by this app source.</li>
-        <li><strong>Optional Google sign-in and account:</strong> If you choose Google sign-in, Google Identity/Credential Manager performs the credential flow and returns an ID token. The app sends that token and its generated installation ID (<code>deviceInstallId</code>) to the publisher backend. The backend verifies the token and stores the Google subject, verified email, display name, app/package/version, device model/OS, and session IP address/user-agent. The app request and backend schema do not include or store a profile-photo URL. Google&rsquo;s sign-in documentation describes user consent to share profile information; it does not establish all provider-side processing or retention for this app.</li>
-        <li><strong>Google Play Billing and purchases:</strong> The public client initializes Billing and can query products/purchases, restore, and start a purchase flow. When a purchase callback is received, the client can send purchase/product data, including a purchase token, to the publisher backend for verification. The backend gate is <code>PLAY_BILLING_ENABLED</code>; the checked-in default is <code>false</code> and a false runtime value rejects verification before persistence or a Google Publisher API call. The actual production value is unknown. The owner has decided to keep the current UI unchanged, keep the flag false, and defer the billing readiness review. Do not assume live product availability or successful verification. Google Play processes the purchase; the app/backend code does not collect card, bank, or UPI credentials.</li>
-        <li><strong>Optional Beta reports and images:</strong> An eligible Beta tester may submit report text and optionally include diagnostics and an image attachment. Diagnostics can include app/version, device model/OS, app state/map type, counts, and entitlement state. A selected image is uploaded to the publisher backend; screenshots can contain personal or location information and are not automatically cleared of all such content. The attachment storage adapter supports local storage; the GCS adapter in source fails closed, and the deployed storage mode is not verified.</li>
-      </ul>
-      <p>App-authored production API calls are configured to use HTTPS and the main Android network security configuration blocks cleartext traffic. This source-level setting does not independently verify every Google or other provider SDK connection. See <a href="#security">Data Security Practices</a>; universal in-transit encryption has not been independently verified.</p>
-    </section>
+      <section id="google-signin">
+        <span class="section-tag">Section 03</span>
+        <h2>3. Google Sign-In</h2>
+        <p>
+          <span class="status-chip chip-verified">Verified</span> Account sign-in is optional. If you sign in with Google, Android Credential Manager / Google Identity Services returns a signed Google ID token. BhuLens transmits that ID token and an app-generated installation identifier (<code>deviceInstallId</code>) to the BhuLens backend over HTTPS.
+        </p>
+        <ul>
+          <li><strong>Stored by BhuLens backend:</strong> Verified Google subject identifier (<code>sub</code>), verified email address, display name, app package/version, device model/OS, and authentication session IP address and user-agent.</li>
+          <li><strong>Not stored:</strong> The inspected app request and backend schema do not collect or store a Google profile-photo URL or Google account password.</li>
+          <li><strong>Provider-side processing:</strong> Google Identity Services processing and retention are governed by Google&rsquo;s Privacy Policy and are <span class="status-chip chip-unverified">Unverified</span> beyond Google&rsquo;s public documentation.</li>
+        </ul>
+      </section>
 
-    <section>
-      <h2>4. Third-Party SDKs &amp; Service Providers</h2>
-      <p>The repository declares Google Maps, Google Identity/Credential Manager, Google Play Billing, and app-authored public cadastral/map service calls. The table separates the service role confirmed by official documentation from app-specific data handling confirmed by source. Provider documentation is not a measurement of every request or retention practice in this app.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>SDK / Service Provider</th>
-              <th>Verified interaction and data boundary</th>
-              <th>Official documentation</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Google Maps SDK for Android</strong><br/>(<code>com.google.android.gms:play-services-maps</code>)</td>
-              <td>The SDK renders maps in the app. Map use involves map/view coordinates and network requests. The reviewed public SDK pages describe product features and Maps Platform content/caching rules; they do not establish all SDK-side data types, telemetry, retention, or Data Safety sharing classifications for this app. Those details remain unverified.</td>
-              <td><a href="https://developers.google.com/maps/documentation/android-sdk" target="_blank" rel="noopener noreferrer">Maps SDK for Android</a>; <a href="https://developers.google.com/maps/documentation/android-sdk/policies" target="_blank" rel="noopener noreferrer">SDK policies</a>; <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></td>
-            </tr>
-            <tr>
-              <td><strong>Google Play Billing Library v7</strong><br/>(<code>com.android.billingclient:billing-ktx</code>)</td>
-              <td>The official integration guide describes connecting the Billing client, launching a purchase, and verifying it on the developer server. BhuLens's public client starts Billing, while its backend verification is gated and defaults false in checked-in config. The live backend flag and products are unverified.</td>
-              <td><a href="https://developer.android.com/google/play/billing/integrate" target="_blank" rel="noopener noreferrer">Billing integration guide</a>; <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></td>
-            </tr>
-            <tr>
-              <td><strong>Android Credential Manager &amp; Google Identity Services</strong><br/>(<code>androidx.credentials</code> / <code>googleid</code>)</td>
-              <td>The Android sign-in guide describes user consent to share profile information with the app. BhuLens sends the returned ID token to its backend, which verifies and stores the subject, verified email, and display name. Exact SDK-side data collection/retention and the Play “Shared” classification are not established by this guide or source alone.</td>
-              <td><a href="https://developer.android.com/identity/sign-in/credential-manager-siwg" target="_blank" rel="noopener noreferrer">Sign in with Google for Android</a>; <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></td>
-            </tr>
-            <tr>
-              <td><strong>Official UP public map/land-record services</strong></td>
-              <td>The app sends selected administrative/plot identifiers and geospatial/map query values for public cadastral and parcel lookup. The request paths are app-authored; provider retention is not verified by the app source.</td>
-              <td><a href="https://upbhunaksha.gov.in/" target="_blank" rel="noopener noreferrer">UP BhuNaksha</a>; <a href="https://upbhulekh.gov.in/" target="_blank" rel="noopener noreferrer">UP Bhulekh</a></td>
-            </tr>
-            <tr>
-              <td><strong>Other map endpoints in app source</strong><br/>(including Esri, OpenStreetMap, and OpenTopoMap endpoints)</td>
-              <td>The code contains these endpoints, but their enabled choices and exact release call paths have not all been verified. In particular, the inspected UI caller does not invoke the Esri identify branch. Do not treat every listed endpoint as an active release integration without checking the selected map layer.</td>
-              <td><a href="https://www.esri.com/en-us/privacy/overview" target="_blank" rel="noopener noreferrer">Esri Privacy</a>; <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap Foundation Privacy Policy</a>; <a href="https://opentopomap.org/about" target="_blank" rel="noopener noreferrer">OpenTopoMap information</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p><a href="https://support.google.com/googleplay/android-developer/answer/10787469?hl=en" target="_blank" rel="noopener noreferrer">Google Play Data Safety guidance</a> says SDK/library transmissions count as collection and defines sharing exceptions, including qualifying service-provider processing and certain user-initiated transfers. The publisher remains responsible for the app's complete declaration. Provider-specific exceptions and SDK telemetry must be confirmed before a final Console answer.</p>
-    </section>
+      <section id="fcm-notifications">
+        <span class="section-tag">Section 04</span>
+        <h2>4. FCM Notifications</h2>
+        <p>
+          <span class="status-chip chip-verified">Verified</span> BhuLens declares Firebase Cloud Messaging (<code>firebase-messaging</code>) in <code>BhuLensFirebaseMessagingService</code> to deliver product announcements and system notices.
+        </p>
+        <ul>
+          <li><strong>FCM Registration Token:</strong> When initialized, the app obtains an FCM device token (<code>onNewToken</code> / <code>FirebaseMessaging.getInstance().token</code>) so announcements can be delivered.</li>
+          <li><strong>Local Notification Store:</strong> Received announcements are stored locally on-device in <code>BhuLensNotificationStore</code> for in-app viewing and read/unread tracking, and posted to Android notification channel <code>bhulens_announcements</code> when <code>POST_NOTIFICATIONS</code> is granted.</li>
+          <li><strong>Deletion behavior:</strong> On account deletion, backend FCM token fields associated with the account are cleared.</li>
+        </ul>
+      </section>
 
-    <section>
-      <h2 id="security">5. Data Security Practices</h2>
-      <ul>
-        <li><strong>App-authored network traffic:</strong> The main Android network security configuration blocks cleartext traffic, and app-authored remote API paths require HTTPS in release source configuration. The final merged release artifact and every provider SDK's internal transport were not independently inspected. We therefore do not claim that every data transfer used by every provider has been independently verified as encrypted in transit.</li>
-        <li><strong>Local credentials:</strong> Authentication/session credentials use AndroidX Security Crypto and Android Keystore-backed APIs when the secure-storage path is available. The Room database is app-private but is not encrypted by Room.</li>
-        <li><strong>Logging and report handling:</strong> Backend request logging is configured to redact sensitive keys and not serialize request bodies; authentication session records include IP address and user-agent. User-submitted report diagnostics have specific sanitization, but this does not remove sensitive information from images or guarantee that all free-form content is non-identifying.</li>
-      </ul>
-    </section>
+      <section id="storage-processing">
+        <span class="section-tag">Section 05</span>
+        <h2>5. Local Storage &amp; Cloud Processing</h2>
+        <h3>Local On-Device Storage</h3>
+        <ul>
+          <li><strong>Room SQLite Database (<code>khetrekha.db</code>):</strong> <span class="status-chip chip-verified">Verified</span> Stores saved revenue villages, cadastral overlay alignment/opacity settings, and user-traced boundary polygons/measurements strictly inside the app&rsquo;s private sandbox. The inspected app/backend code does <strong>not</strong> upload your saved villages or manual boundary measurements to a cloud sync database.</li>
+          <li><strong>Tile &amp; Overlay Cache:</strong> Temporarily caches cadastral raster tiles and overlays in private app storage for offline/low-signal field use.</li>
+          <li><strong>Preferences &amp; Credentials:</strong> Language, map style, and local account state are stored in app-private storage; session credentials use AndroidX Security Crypto / Android Keystore-backed storage when available. The Room SQLite database itself is not encrypted by Room.</li>
+          <li><strong>Exports:</strong> Exported PDF, DXF, KML, GPX, and GeoJSON files are generated in app-private storage and shared only when you explicitly invoke the Android share sheet via <code>FileProvider</code>.</li>
+          <li><strong>Backup Configuration:</strong> <code>AndroidManifest.xml</code> sets <code>android:allowBackup="false"</code>. This is a source configuration and does not guarantee behavior across every OEM backup or migration tool.</li>
+        </ul>
+        <h3>Cloud Processing</h3>
+        <p>
+          Cloud processing on the BhuLens backend (<code>https://bhulens-backend.onrender.com</code>) is limited to optional Google Sign-In/session verification, entitlement/quota verification, announcement feeds, Beta tester reports (for authorized Beta accounts), and gated Play Billing verification.
+        </p>
+      </section>
 
-    <section>
-      <h2>6. Data Retention &amp; Your Deletion Rights</h2>
-      <p>The inspected source confirms that some server records remain after account deletion, but it does not establish their retention periods, backup purge schedule, or the legal/business basis for each retained category. No fixed deletion deadline or retention rationale is promised here; these require owner and legal review.</p>
-      <ul>
-        <li><strong>In-app account deletion:</strong> A signed-in user can open <strong>Profile &amp; Account &rarr; Delete Account</strong>, enter the account email for confirmation, and submit the authenticated request. The backend clears the account email/display-name fields, replaces the Google subject with a tombstone, marks the account deleted, revokes session credentials, entitlements, and Beta membership, and clears FCM fields. On success, the app clears local authentication credentials and signed-in account/lease state.</li>
-        <li><strong>Records retained after account deletion:</strong> The current backend flow does not delete linked device/install records and session history, purchase records (if created), village reservation/download records, bug reports/diagnostics and attachments, or security/audit history. The applicable retention periods, backup retention, and purge jobs have not been verified. This is an anonymizing soft delete, not complete/permanent erasure.</li>
-        <li><strong>Local app data:</strong> Account deletion does not wipe the app-generated <code>deviceInstallId</code>, local Room database <code>khetrekha.db</code>, saved villages/overlays/boundaries, map caches, or other local preferences. Clear app storage or uninstall separately to remove local app data; this does not remove server-side records.</li>
-        <li><strong>External deletion request:</strong> Read the <a href="account-deletion.html">Account &amp; Data Deletion information page</a> for the current in-app procedure and external-request status. That page is guidance only, not a web request form. A private external request channel and verified support address are not configured, so users who cannot access the app currently have no external request route. This does not yet satisfy Google Play's web deletion-request requirement.</li>
-      </ul>
-      <p>Google Play requires an in-app deletion path and an external web resource that lets users request account deletion when the app supports account creation. See <a href="https://support.google.com/googleplay/android-developer/answer/13327111?hl=en" target="_blank" rel="noopener noreferrer">Google Play's account deletion requirements</a>. Do not use the information page as the Console deletion URL until it provides a secure, functional request path.</p>
-    </section>
+      <section id="beta-diagnostics">
+        <span class="section-tag">Section 06</span>
+        <h2>6. Beta Reports &amp; Diagnostics</h2>
+        <ul>
+          <li><strong>Public User Feedback:</strong> <span class="status-chip chip-verified">Verified</span> Normal public users can send feedback from <strong>Developer &amp; Support</strong>, which composes an email to <a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a> via <code>Intent.ACTION_SENDTO</code>. Including basic version/OS info is strictly opt-in (default OFF), and no tokens or map data are attached automatically.</li>
+          <li><strong>Beta Tester Reports:</strong> <span class="status-chip chip-conditional">Beta-only</span> Eligible Beta testers (<code>isBetaTester == true</code>) can submit bug text, optional diagnostics (app version, device model/OS, map state, counts, entitlement state), and an optional image attachment to the BhuLens backend. Screenshots may contain personal or location information and are not automatically redacted. The deployed attachment storage backend mode is <span class="status-chip chip-unverified">Unverified</span> from source alone.</li>
+          <li><strong>Crash &amp; Performance SDKs:</strong> <span class="status-chip chip-verified">Declared in Gradle</span> The app declares Firebase Crashlytics (<code>firebase-crashlytics</code>) and Firebase Performance Monitoring (<code>firebase-perf</code>) for stability and performance diagnostics. Exact runtime telemetry payloads collected by Firebase SDKs are governed by Google/Firebase and are <span class="status-chip chip-unverified">Unverified</span> from source alone.</li>
+        </ul>
+      </section>
 
-    <section>
-      <h2>7. Children&rsquo;s Privacy</h2>
-      <p>
-        BhuLens is a specialized land visualization and geospatial surveying utility intended for landowners, farmers, surveyors, and property professionals. We do not knowingly solicit or collect personal information from children under the age of 13 (or the applicable age of digital consent in your jurisdiction).
-      </p>
-    </section>
+      <section id="play-billing">
+        <span class="section-tag">Section 07</span>
+        <h2>7. Google Play Billing</h2>
+        <p>
+          <span class="status-chip chip-conditional">Conditional / Gated</span> BhuLens integrates Google Play Billing Library v7 (<code>com.android.billingclient:billing-ktx</code>). When a purchase callback occurs, the client can send purchase/product identifiers and the Play purchase token to the BhuLens backend for verification.
+        </p>
+        <p>
+          Backend purchase verification is gated by <code>PLAY_BILLING_ENABLED</code>, whose checked-in default is <code>false</code> (dark-launch posture). While disabled, server verification rejects purchase verification requests before persistence or Google Play Developer API calls. The live production value of this flag is <span class="status-chip chip-unverified">Unverified</span> from static source alone. BhuLens never collects credit card, debit card, bank, or UPI credentials.
+        </p>
+      </section>
 
-    <section>
-      <h2>8. Changes to This Privacy Policy</h2>
-      <p>
-        We may update this Privacy Policy periodically to reflect new application features, regulatory requirements, or security enhancements. Any updates will be published at this URL with a revised &ldquo;Last Updated&rdquo; date.
-      </p>
-    </section>
+      <section id="advertising-ump">
+        <span class="section-tag">Section 08</span>
+        <h2>8. Advertising &amp; UMP Consent</h2>
+        <p>
+          <span class="status-chip chip-conditional">Conditional / Build-gated</span> BhuLens declares the Google Mobile Ads SDK (<code>play-services-ads</code>) and Google User Messaging Platform SDK (<code>google-ump</code>) in <code>BhuLensAdManager</code>.
+        </p>
+        <ul>
+          <li><strong>Public Build Gate:</strong> In Public builds, <code>ADMOB_ADS_ENABLED</code> is enabled <strong>only</strong> when production AdMob IDs are configured at build time. When unconfigured (current default), <code>ADMOB_ADS_ENABLED</code> is <code>false</code> and <code>ADMOB_BANNER_UNIT_ID</code> is empty, so no ad requests are issued.</li>
+          <li><strong>Premium Exclusion:</strong> <span class="status-chip chip-verified">Verified</span> Users with active Premium entitlement (<code>isProUser == true</code>) are excluded from banner ads by policy in <code>BhuLensAdManager</code>.</li>
+          <li><strong>UMP Consent &amp; Privacy Options:</strong> When ads are enabled for eligible non-Premium users, BhuLens invokes Google UMP (<code>UserMessagingPlatform.loadAndShowConsentFormIfRequired</code>) and exposes a <strong>Privacy options</strong> entry in <strong>Settings</strong> whenever <code>isPrivacyOptionsRequired</code> returns <code>true</code>.</li>
+          <li><strong>SDK-side telemetry:</strong> Advertising SDK device identifiers and network telemetry when ads are enabled are governed by Google AdMob policies and are <span class="status-chip chip-unverified">Unverified</span> from static source alone.</li>
+        </ul>
+      </section>
 
-    <section>
-      <h2>9. Contact Us &amp; Grievance Redressal</h2>
-      <p><strong>Publisher / Company:</strong> RudraGrid Technologies<br/><strong>Founder &amp; Lead Developer:</strong> Rudransh Pratap Singh</p>
-      <ul>
-        <li><strong>Account deletion while signed in:</strong> use the in-app procedure in <strong>Profile &amp; Account &rarr; Delete Account</strong>.</li>
-        <li><strong>External assistance:</strong> a verified private support email or secure web request channel has not been provided/configured. We will not publish a placeholder or direct users to send personal data through public GitHub issues. A secure external contact route is an outstanding owner/deployment dependency.</li>
-      </ul>
-    </section>
+      <section id="third-party">
+        <span class="section-tag">Section 09</span>
+        <h2>9. Third-Party Services</h2>
+        <p>The table below summarizes third-party SDKs and external services declared in the BhuLens repository. Official provider policies govern provider-side processing and retention.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Service / SDK</th>
+                <th>Role in BhuLens</th>
+                <th>Provider Documentation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Google Maps SDK for Android</strong></td>
+                <td>Satellite, hybrid, road, and terrain base maps; receives map viewport coordinates and tile requests.</td>
+                <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Google Identity / Credential Manager</strong></td>
+                <td>Optional Google Sign-In returning a verified ID token.</td>
+                <td><a href="https://developer.android.com/identity/sign-in/credential-manager-siwg" target="_blank" rel="noopener noreferrer">Android Sign-In Docs</a></td>
+              </tr>
+              <tr>
+                <td><strong>Firebase (FCM, Crashlytics, Performance)</strong></td>
+                <td>Announcement push messaging, crash reporting, and performance monitoring.</td>
+                <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Google Mobile Ads &amp; UMP SDK</strong></td>
+                <td>Conditional banner ads (when <code>ADMOB_ADS_ENABLED=true</code>) and consent management.</td>
+                <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Ads &amp; Privacy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Google Play Billing Library v7</strong></td>
+                <td>Optional subscription/purchase flow (backend-gated by <code>PLAY_BILLING_ENABLED</code>).</td>
+                <td><a href="https://developer.android.com/google/play/billing/integrate" target="_blank" rel="noopener noreferrer">Play Billing Guide</a></td>
+              </tr>
+              <tr>
+                <td><strong>Public Revenue Portals</strong></td>
+                <td>User-requested cadastral overlays and land-record lookups (<code>upbhunaksha.gov.in</code>, <code>upbhulekh.gov.in</code>).</td>
+                <td><a href="https://upbhunaksha.gov.in/" target="_blank" rel="noopener noreferrer">UP BhuNaksha</a> · <a href="https://upbhulekh.gov.in/" target="_blank" rel="noopener noreferrer">UP Bhulekh</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <footer>
-      <p><strong>BhuLens — A Product of RudraGrid Technologies</strong></p>
-      <p>&copy; 2026 RudraGrid Technologies. All Rights Reserved.</p>
-    </footer>
+      <section id="security">
+        <span class="section-tag">Section 10</span>
+        <h2>10. Security</h2>
+        <ul>
+          <li><strong>Transport Security:</strong> <span class="status-chip chip-verified">Verified in source</span> App-authored production API endpoints use HTTPS, and <code>network_security_config.xml</code> blocks cleartext traffic. Because third-party SDK internals are not independently audited at the packet level for every release, BhuLens does not claim an independent third-party certification of every SDK&rsquo;s internal transport.</li>
+          <li><strong>On-Device Credential Protection:</strong> Session tokens use AndroidX Security Crypto / Android Keystore-backed storage when available; local GIS data in <code>khetrekha.db</code> is app-private but not encrypted by Room.</li>
+          <li><strong>Backend Logging:</strong> Backend request logging redacts sensitive keys and avoids serializing raw request bodies; authentication sessions record IP address and user-agent for security auditing.</li>
+        </ul>
+      </section>
+
+      <section id="retention-deletion">
+        <span class="section-tag">Section 11</span>
+        <h2>11. Data Retention &amp; Account Deletion</h2>
+        <div class="callout">
+          <strong>Important accuracy notice:</strong> The inspected backend performs an <strong>anonymizing soft delete</strong>, not permanent erasure of every linked ledger or audit table. Exact server retention periods, backup purge schedules, and attachment cleanup jobs are <span class="status-chip chip-unverified">Unverified / not configured in source</span> and are not promised as fixed deadlines here.
+        </div>
+        <ul>
+          <li><strong>In-App Deletion:</strong> Signed-in users can open <strong>Profile &amp; Account &rarr; Delete Account</strong>, confirm their email address, and submit the authenticated request.</li>
+          <li><strong>What is cleared or revoked:</strong> The backend clears account email and display-name fields, replaces the Google <code>sub</code> with a non-reusable tombstone, marks the account <code>DELETED</code>, revokes sessions, entitlements, and Beta membership, and clears FCM token fields. Local sign-in credentials are cleared on the device.</li>
+          <li><strong>What remains on the server:</strong> Linked device/install and session records (including device metadata and session IP/user-agent), purchase ledger records (if created), village reservation/download records, Beta bug reports/attachments, and security/audit logs remain linked to the deleted tombstone.</li>
+          <li><strong>What remains on your device:</strong> Deleting your account does not automatically erase <code>deviceInstallId</code>, <code>khetrekha.db</code>, saved maps, overlays, or tile caches. Clear app storage or uninstall BhuLens to remove local data.</li>
+          <li><strong>External Web Page:</strong> See the <a href="account-deletion.html">Account &amp; Data Deletion page</a> for full details and external request configuration status.</li>
+        </ul>
+      </section>
+
+      <section id="privacy-rights">
+        <span class="section-tag">Section 12</span>
+        <h2>12. User Privacy Rights</h2>
+        <ul>
+          <li><strong>Use Without an Account:</strong> You may use core offline/map and boundary measurement tools without signing in.</li>
+          <li><strong>Permission Control:</strong> You can grant or revoke Location and Notification permissions at any time in Android system settings.</li>
+          <li><strong>Consent &amp; Privacy Options:</strong> Where UMP privacy options are required and ads are enabled, you can review or update ad consent choices in <strong>Settings &rarr; Privacy options</strong>.</li>
+          <li><strong>Account Deletion &amp; Inquiries:</strong> You may delete your BhuLens account in-app or contact <a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a> for privacy questions, access requests, or grievance assistance.</li>
+          <li><strong>Children&rsquo;s Privacy:</strong> BhuLens is a geospatial land-utility app intended for landowners, farmers, and surveyors, and does not knowingly collect personal information from children under 13 (or the applicable age of digital consent).</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <span class="section-tag">Section 13</span>
+        <h2>13. Contact &amp; Grievance Handling</h2>
+        <p>For privacy questions, data-handling inquiries, or grievance redressal regarding BhuLens, please contact our privacy support team:</p>
+        <ul>
+          <li><strong>Privacy &amp; Support Email:</strong> <a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a></li>
+          <li><strong>In-App Account Deletion:</strong> Open <strong>Profile &amp; Account &rarr; Delete Account</strong> while signed in.</li>
+          <li><strong>Web Account Deletion Info:</strong> <a href="account-deletion.html">https://ns8744739-ship-it.github.io/bhulens-privacy/account-deletion.html</a></li>
+        </ul>
+        <p>Please do not post personal information, account details, or land records on public issue trackers or public forums.</p>
+      </section>
+
+      <footer>
+        <p><strong>BhuLens Privacy Centre</strong> — Package ID: <code>com.khetrekha.app</code></p>
+        <p>Policy updates are published at this URL with a revised &ldquo;Last Updated&rdquo; date.</p>
+      </footer>
+    </main>
   </div>
 </body>
 </html>

@@ -3,161 +3,230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Request BhuLens account deletion and review its status and data-retention limits." />
-  <title>Account &amp; Data Deletion — BhuLens</title>
+  <meta name="description" content="Request BhuLens account deletion, check a request reference, and review data-retention limits." />
+  <title>Account &amp; Data Deletion — BhuLens Privacy Centre</title>
   <style>
     :root {
-      color-scheme: dark;
-      --background: #0b1410;
-      --card: #11211b;
-      --border: #1f3d32;
-      --text: #f1f5f9;
-      --muted: #cbd5e1;
-      --accent: #5eead4;
-      --warning: #fef3c7;
-      --warning-background: rgba(245, 158, 11, 0.1);
+      color-scheme: light;
+      --bg-ivory: #f5f3ec;
+      --surface-card: #fffefa;
+      --surface-elevated: #eae6dc;
+      --border-subtle: #d8d2c4;
+      --text-slate: #252d35;
+      --text-secondary: #4a555e;
+      --text-muted: #5c6770;
+      --sage: #356348;
+      --sage-bg: #e5eee8;
+      --sage-border: rgba(53, 99, 72, 0.32);
+      --gold: #b69a5b;
+      --gold-text: #7a6334;
+      --gold-bg: #f6efde;
+      --gold-border: rgba(182, 154, 91, 0.45);
+      --warn-text: #6b4512;
+      --warn-bg: #fdf5e4;
+      --warn-border: #c9973e;
+      --shadow-sm: 0 2px 10px rgba(37, 45, 53, 0.05);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 16px 48px;
-      background: var(--background);
-      color: var(--text);
-      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg-ivory);
+      color: var(--text-slate);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 800px; margin: 0 auto; }
+    .topbar {
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      color: var(--text-slate);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .brand span {
+      color: var(--gold-text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-left: 6px;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--sage-bg);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
+    }
+    main { max-width: 820px; margin: 0 auto; padding: 24px 18px 48px; }
     header, section, .notice {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      background: var(--surface-card);
+      box-shadow: var(--shadow-sm);
     }
-    h1, h2 { line-height: 1.25; }
-    h1 { margin: 0 0 8px; font-size: 1.8rem; }
-    h2 { margin: 0 0 12px; font-size: 1.2rem; }
-    p, li { color: var(--muted); }
+    header { border-top: 4px solid var(--gold); }
+    h1, h2 { line-height: 1.25; color: var(--text-slate); }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 12px; font-size: 1.2rem; font-weight: 750; }
+    p, li { color: var(--text-secondary); }
     li { margin: 0 0 8px; }
-    a { color: var(--accent); }
-    .brand { color: var(--accent); margin: 0 0 10px; }
-    .notice {
-      border-color: #b45309;
-      background: var(--warning-background);
-      color: var(--warning);
+    a { color: var(--sage); text-underline-offset: 3px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--surface-elevated);
+      color: var(--text-slate);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
     }
-    .notice p { color: var(--warning); margin: 0; }
-    .label { color: var(--accent); font-weight: 700; }
+    .notice {
+      border-color: var(--warn-border);
+      border-left: 4px solid var(--gold);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .notice p { color: var(--warn-text); margin: 0; }
+    .label { color: var(--sage); font-weight: 700; }
     form { display: grid; gap: 12px; }
-    input[type="text"], input[type="checkbox"] { accent-color: #5eead4; }
+    input[type="text"], input[type="checkbox"] { accent-color: var(--sage); }
     input[type="text"] {
       width: 100%;
       min-height: 48px;
       padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #0b1410;
-      color: var(--text);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: var(--bg-ivory);
+      color: var(--text-slate);
       font: inherit;
     }
-    .consent { display: flex; align-items: flex-start; gap: 10px; }
-    .consent input { margin-top: 6px; min-width: 20px; min-height: 20px; }
-    .status { min-height: 1.65em; overflow-wrap: anywhere; }
+    .consent { display: flex; align-items: flex-start; gap: 10px; color: var(--text-secondary); }
+    .consent input { margin-top: 5px; min-width: 20px; min-height: 20px; }
+    .status { min-height: 1.65em; overflow-wrap: anywhere; font-weight: 600; color: var(--text-slate); }
     .status:empty { display: none; }
-    .reference { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+    .reference { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; background: var(--sage-bg); color: var(--sage); padding: 8px 12px; border-radius: 8px; }
     .hidden { display: none; }
     button {
       min-height: 48px;
-      padding: 10px 16px;
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text);
+      padding: 10px 18px;
+      border: 1px solid var(--text-slate);
+      border-radius: 10px;
+      background: var(--text-slate);
+      color: var(--surface-card);
       font: inherit;
       font-weight: 700;
       cursor: pointer;
     }
-    footer { padding: 8px; text-align: center; color: var(--muted); }
+    button:hover { background: var(--sage); border-color: var(--sage); }
+    footer { padding: 14px 8px 4px; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
     @media (max-width: 480px) {
-      body { padding: 16px 12px 32px; }
+      main { padding: 16px 12px 32px; }
       header, section, .notice { padding: 18px 16px; }
       h1 { font-size: 1.55rem; }
     }
   </style>
 </head>
 <body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">BhuLens <span>Privacy Centre</span></a>
+      <a class="pill-link" href="index.html">&larr; Back to Privacy Policy</a>
+    </div>
+  </div>
+
   <main>
     <header>
-      <p class="brand">BhuLens — RudraGrid Technologies</p>
       <h1>Account &amp; Data Deletion</h1>
-      <p>Request deletion from outside the BhuLens Android app, check a request reference, and review what deletion does. Last updated: 18 November 2026.</p>
+      <p>Request deletion from outside the BhuLens Android app, check a request reference, and review what deletion changes and retains. Last updated: 11 December 2026.</p>
     </header>
 
     <div class="notice" role="note">
-      <p><strong>External service readiness:</strong> The request form is implemented in the source files, but the hosted page is not yet configured with the public Google OAuth client and HTTPS BhuLens API endpoint. If setup is incomplete, the form will say so and no request will be sent. Do not send account details through public GitHub issues or comments.</p>
+      <p><strong>External service readiness:</strong> The request form is implemented in the source files, but the hosted page is not yet configured with the public Google OAuth client and HTTPS BhuLens API endpoint. If setup is incomplete, the form will say so and no request will be sent. For assistance, email <a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a>. Do not send account details through public GitHub issues or comments.</p>
     </div>
 
     <div id="deletion-page" data-google-client-id="" data-api-base-url="">
-    <section aria-labelledby="external-request-heading">
-      <h2 id="external-request-heading">Request deletion without the app</h2>
-      <p>Use Google Sign-In for the Google account linked to your BhuLens account. The backend verifies the signed Google identity and account link before processing deletion. No email-only request, password, access token, or refresh token is accepted.</p>
-      <form id="deletion-request-form">
-        <label class="consent" for="deletion-confirm">
-          <input id="deletion-confirm" type="checkbox" required />
-          <span>I understand that submitting will immediately delete access to this BhuLens account and apply the deletion and retention limits described below.</span>
-        </label>
-        <div id="google-signin-button"></div>
-        <p id="request-status" class="status" role="status" aria-live="polite"></p>
-        <p id="request-reference" class="reference hidden"></p>
-      </form>
-    </section>
+      <section aria-labelledby="external-request-heading">
+        <h2 id="external-request-heading">Request deletion without the app</h2>
+        <p>Use Google Sign-In for the Google account linked to your BhuLens account. The backend verifies the signed Google identity and account link before processing deletion. No email-only request, password, access token, or refresh token is accepted.</p>
+        <form id="deletion-request-form">
+          <label class="consent" for="deletion-confirm">
+            <input id="deletion-confirm" type="checkbox" required />
+            <span>I understand that submitting will immediately delete access to this BhuLens account and apply the deletion and retention limits described below.</span>
+          </label>
+          <div id="google-signin-button"></div>
+          <p id="request-status" class="status" role="status" aria-live="polite"></p>
+          <p id="request-reference" class="reference hidden"></p>
+        </form>
+      </section>
 
-    <section aria-labelledby="status-heading">
-      <h2 id="status-heading">Check request status</h2>
-      <p>The private reference is shown only when the request is submitted. Keep it private; status lookup reveals only whether deletion completed and its timestamps.</p>
-      <form id="status-form">
-        <label for="status-reference">Deletion request reference</label>
-        <input id="status-reference" name="reference" type="text" inputmode="text" autocomplete="off" maxlength="43" pattern="[A-Za-z0-9_-]{43}" required />
-        <button type="submit">Check status</button>
-        <p id="status-result" class="status" role="status" aria-live="polite"></p>
-      </form>
-    </section>
+      <section aria-labelledby="status-heading">
+        <h2 id="status-heading">Check request status</h2>
+        <p>The private reference is shown only when the request is submitted. Keep it private; status lookup reveals only whether deletion completed and its timestamps.</p>
+        <form id="status-form">
+          <label for="status-reference">Deletion request reference</label>
+          <input id="status-reference" name="reference" type="text" inputmode="text" autocomplete="off" maxlength="43" pattern="[A-Za-z0-9_-]{43}" required />
+          <button type="submit">Check status</button>
+          <p id="status-result" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
 
-    <section>
-      <h2>Request deletion in the app</h2>
-      <ol>
-        <li>Sign in to the BhuLens account you want deleted.</li>
-        <li>Open <strong>Profile &amp; Account</strong> and choose <strong>Delete Account</strong>.</li>
-        <li>Enter the email address associated with the signed-in account and confirm the request.</li>
-        <li>Wait for the app to report that the request succeeded. This flow requires an authenticated app session and checks the confirmation email against the account.</li>
-      </ol>
-      <p>This flow marks the account deleted, anonymizes selected identity fields, and revokes account access. It does not erase every associated server record or automatically wipe this device.</p>
-    </section>
+      <section>
+        <h2>Request deletion in the app</h2>
+        <ol>
+          <li>Sign in to the BhuLens account you want deleted.</li>
+          <li>Open <strong>Profile &amp; Account</strong> and choose <strong>Delete Account</strong>.</li>
+          <li>Enter the email address associated with the signed-in account and confirm the request.</li>
+          <li>Wait for the app to report that the request succeeded. This flow requires an authenticated app session and checks the confirmation email against the account.</li>
+        </ol>
+        <p>This flow marks the account deleted, anonymizes selected identity fields, and revokes account access. It does not erase every associated server record or automatically wipe your device.</p>
+      </section>
 
-    <section>
-      <h2>What deletion changes and retains</h2>
-      <ul>
-        <li><span class="label">Anonymized:</span> the backend clears the account email and display-name fields and replaces the Google subject with a tombstone identifier.</li>
-        <li><span class="label">Revoked or cleared:</span> session credentials and entitlements are revoked; Beta membership is revoked; FCM fields are cleared.</li>
-        <li><span class="label">Retained:</span> linked device/install and session records (including device metadata and session IP/user-agent), purchase records, village reservation/download records, bug reports and attachments, and account/security audit history remain linked to the deleted-account tombstone. A minimal external request receipt stores only a hash of the private reference, status, and timestamps; no email, Google subject, IP address, user-agent, password, or token is stored in that receipt. Retention periods, legal basis by record type, backup purge timing, and attachment cleanup are not configured or verified. Do not treat this as complete erasure.</li>
-        <li><span class="label">Still on this device:</span> the app-generated <code>deviceInstallId</code>, local Room database <code>khetrekha.db</code>, saved local data, map/tile caches, and other local preferences remain. Clear app storage or uninstall separately if you also want to remove local app data; this does not remove server records.</li>
-      </ul>
-    </section>
+      <section>
+        <h2>What deletion changes and retains</h2>
+        <ul>
+          <li><span class="label">Anonymized:</span> the backend clears the account email and display-name fields and replaces the Google subject with a tombstone identifier.</li>
+          <li><span class="label">Revoked or cleared:</span> session credentials and entitlements are revoked; Beta membership is revoked; FCM fields are cleared.</li>
+          <li><span class="label">Retained:</span> linked device/install and session records (including device metadata and session IP/user-agent), purchase records, village reservation/download records, bug reports and attachments, and account/security audit history remain linked to the deleted-account tombstone. A minimal external request receipt stores only a hash of the private reference, status, and timestamps; no email, Google subject, IP address, user-agent, password, or token is stored in that receipt. Retention periods, legal basis by record type, backup purge timing, and attachment cleanup are not configured or verified. Do not treat this as complete erasure.</li>
+          <li><span class="label">Still on this device:</span> the app-generated <code>deviceInstallId</code>, local Room database <code>khetrekha.db</code>, saved local data, map/tile caches, and other local preferences remain. Clear app storage or uninstall separately if you also want to remove local app data; this does not remove server records.</li>
+        </ul>
+      </section>
 
-    <section aria-labelledby="processing-heading">
-      <h2 id="processing-heading">Identity verification and processing</h2>
-      <ol>
-        <li>Google Sign-In proves control of a verified Google identity; BhuLens checks that its stable Google subject is linked to an active BhuLens account.</li>
-        <li>A matching account is anonymized and access/session entitlements are revoked within the same database transaction that records the completed request.</li>
-        <li>A random private reference is returned. Only its SHA-256 hash and completion timestamps/status are stored; the request receipt does not store an email, Google subject, IP address, user-agent, password, or token.</li>
-        <li>Request status is available through this page using the private reference. A deleted Google identity cannot submit another request for the tombstoned account.</li>
-      </ol>
-      <p>When deployed and configured, processing is synchronous. If the Google account is not linked, the request fails without deleting an account. No account is deleted based only on an email address. A completion reference is not proof that retained records or backups have been purged.</p>
-      <p>For more detail about BhuLens data handling, see the <a href="index.html">Privacy Policy</a>.</p>
-    </section>
-
+      <section aria-labelledby="processing-heading">
+        <h2 id="processing-heading">Identity verification and processing</h2>
+        <ol>
+          <li>Google Sign-In proves control of a verified Google identity; BhuLens checks that its stable Google subject is linked to an active BhuLens account.</li>
+          <li>A matching account is anonymized and access/session entitlements are revoked within the same database transaction that records the completed request.</li>
+          <li>A random private reference is returned. Only its SHA-256 hash and completion timestamps/status are stored; the request receipt does not store an email, Google subject, IP address, user-agent, password, or token.</li>
+          <li>Request status is available through this page using the private reference. A deleted Google identity cannot submit another request for the tombstoned account.</li>
+        </ol>
+        <p>When deployed and configured, processing is synchronous. If the Google account is not linked, the request fails without deleting an account. No account is deleted based only on an email address. A completion reference is not proof that retained records or backups have been purged.</p>
+        <p>For full details about BhuLens data handling, see the <a href="index.html">BhuLens Privacy Policy</a> or contact <a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a>.</p>
+      </section>
     </div>
-    <footer>BhuLens — A Product of RudraGrid Technologies</footer>
+
+    <footer>BhuLens Privacy Centre &middot; <a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a></footer>
   </main>
+
   <script>
     (() => {
       const page = document.getElementById('deletion-page');
