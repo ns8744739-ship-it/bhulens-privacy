@@ -3,94 +3,719 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="BhuLens account and data deletion instructions." />
+  <meta name="description" content="BhuLens account and data deletion instructions for com.khetrekha.app." />
   <title>Account &amp; Data Deletion — BhuLens</title>
   <style>
     :root {
-      color-scheme: dark;
-      --background: #0b1410;
-      --card: #11211b;
-      --border: #1f3d32;
-      --text: #f1f5f9;
-      --muted: #cbd5e1;
-      --accent: #5eead4;
-      --warning: #fef3c7;
-      --warning-background: rgba(245, 158, 11, 0.1);
+      color-scheme: light;
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-tint-blue: #f0f9ff;
+      --bg-tint-teal: #f0fdfa;
+      --bg-warn: #fffbeb;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-teal: #99f6e4;
+      --border-warn: #fcd34d;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --brand-navy: #0f2942;
+      --brand-blue: #0369a1;
+      --brand-blue-hover: #075985;
+      --brand-teal: #0f766e;
+      --warn-accent: #b45309;
+      --warn-heading: #78350f;
+      --warn-text: #451a03;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --nav-height: 64px;
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 20px);
+    }
+
     body {
       margin: 0;
-      padding: 24px 16px 48px;
-      background: var(--background);
-      color: var(--text);
-      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 800px; margin: 0 auto; }
-    header, section, .notice {
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 1000;
+      background: var(--brand-navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 12px;
+      outline: 3px solid var(--brand-blue);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--brand-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      color: var(--brand-blue-hover);
+    }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--brand-blue);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Sticky Top Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      min-height: var(--nav-height);
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--brand-navy);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-link:hover {
+      color: var(--brand-navy);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--brand-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--brand-teal);
+      background: var(--bg-tint-teal);
+      border: 1px solid var(--border-teal);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 2px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-links a:hover {
+      background: var(--bg-subtle);
+      color: var(--brand-navy);
+    }
+    .nav-links a[aria-current="page"] {
+      background: var(--bg-tint-blue);
+      color: var(--brand-blue);
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--brand-navy);
+      cursor: pointer;
+    }
+    .nav-toggle:hover {
+      background: var(--bg-subtle);
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 12px 20px 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .mobile-drawer.is-open {
+      display: block;
+    }
+    .mobile-drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mobile-drawer a {
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+    }
+    .mobile-drawer a:hover {
+      background: var(--bg-subtle);
+      color: var(--brand-navy);
+    }
+    .mobile-drawer a[aria-current="page"] {
+      background: var(--bg-tint-blue);
+      color: var(--brand-blue);
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Hero */
+    .page-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brand-teal);
+      background: var(--bg-tint-teal);
+      border: 1px solid var(--border-teal);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .page-hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--brand-navy);
+      letter-spacing: -0.02em;
+    }
+    .page-hero p {
+      margin: 0 0 18px;
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+      max-width: 72ch;
+    }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+    .meta-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: var(--bg-subtle);
+      color: var(--brand-navy);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.85em;
+      word-break: break-word;
+    }
+
+    /* Notice / Distinction Callouts */
+    .notice-box {
+      background: var(--bg-warn);
+      border: 1px solid var(--border-warn);
+      border-left: 4px solid var(--warn-accent);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+    .notice-box p {
+      margin: 0;
+      color: var(--warn-text);
+      font-size: 0.94rem;
+    }
+    .notice-box a {
+      color: var(--warn-heading);
+      font-weight: 600;
+    }
+
+    .distinction-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .distinction-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--brand-blue);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .distinction-card--teal {
+      border-top-color: var(--brand-teal);
+    }
+    .distinction-card h2 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+    .distinction-card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Sections */
+    .content-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
       margin-bottom: 20px;
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--card);
+      box-shadow: var(--shadow-sm);
     }
-    h1, h2 { line-height: 1.25; }
-    h1 { margin: 0 0 8px; font-size: 1.8rem; }
-    h2 { margin: 0 0 12px; font-size: 1.2rem; }
-    p, li { color: var(--muted); }
-    li { margin: 0 0 8px; }
-    a { color: var(--accent); }
-    .brand { color: var(--accent); margin: 0 0 10px; }
-    .notice {
-      border-color: #b45309;
-      background: var(--warning-background);
-      color: var(--warning);
+    .content-section h2 {
+      margin: 0 0 14px;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      letter-spacing: -0.01em;
     }
-    .notice p { color: var(--warning); margin: 0; }
-    .label { color: var(--accent); font-weight: 700; }
-    footer { padding: 8px; text-align: center; color: var(--muted); }
+    .content-section p {
+      margin: 0 0 13px;
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+    }
+    .content-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Numbered Step List */
+    .steps-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      counter-reset: step-counter;
+      display: grid;
+      gap: 12px;
+    }
+    .steps-list li {
+      counter-increment: step-counter;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+    }
+    .steps-list li::before {
+      content: counter(step-counter);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--brand-navy);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Outcome Breakdown Cards */
+    .outcome-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .outcome-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: var(--bg-canvas);
+    }
+    .outcome-item--highlight {
+      background: var(--bg-tint-teal);
+      border-color: var(--border-teal);
+      border-left: 4px solid var(--brand-teal);
+    }
+    .outcome-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: var(--bg-tint-blue);
+      color: var(--brand-blue);
+      border: 1px solid #bae6fd;
+    }
+    .outcome-item--highlight .outcome-badge {
+      background: #ccfbf1;
+      color: #134e4a;
+      border-color: #5eead4;
+    }
+    .outcome-item p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Action Links */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+    }
+    .btn-primary {
+      background: var(--brand-navy);
+      color: #ffffff;
+      border: 1px solid var(--brand-navy);
+    }
+    .btn-primary:hover {
+      background: #173a5e;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--brand-navy);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      color: var(--brand-navy);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+    .site-footer p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      color: var(--ink-secondary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: var(--brand-blue);
+      text-decoration: underline;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      .nav-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+      .page-hero,
+      .content-section {
+        padding: 30px 30px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .site-nav,
+      .skip-link,
+      .action-row {
+        display: none !important;
+      }
+      .page-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+      .page-hero,
+      .content-section,
+      .notice-box,
+      .distinction-card,
+      .outcome-item {
+        box-shadow: none;
+        break-inside: avoid-page;
+      }
+      a {
+        color: #000000;
+      }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="brand">BhuLens — Independent Product</p>
-      <h1>Account &amp; Data Deletion</h1>
-      <p>This page explains the deletion procedure available in the BhuLens Android app (<code>com.khetrekha.app</code>) and how to request deletion assistance if you cannot access the app. Last updated: 16 December 2026.</p>
-    </header>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <div class="notice" role="alert">
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html" aria-label="BhuLens Privacy Centre Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="18" height="18" rx="4" stroke="#5eead4" stroke-width="1.8"/>
+            <path d="M3 12H21M12 3V21" stroke="#38bdf8" stroke-width="1.4" stroke-opacity="0.75"/>
+            <circle cx="12" cy="12" r="3.5" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span>BhuLens</span>
+        <span class="brand-tag">Privacy Centre</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Privacy Policy</a>
+        <a href="account-deletion.html" aria-current="page">Account Deletion</a>
+        <a href="#external-assistance">Email Support</a>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-nav">
+      <nav aria-label="Mobile Primary">
+        <a href="index.html">Privacy Policy</a>
+        <a href="account-deletion.html" aria-current="page">Account &amp; Data Deletion</a>
+        <a href="#external-assistance">Email Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell" id="main-content">
+    <section class="page-hero" aria-labelledby="deletion-title">
+      <span class="hero-eyebrow">BhuLens — Independent Product</span>
+      <h1 id="deletion-title">Account &amp; Data Deletion</h1>
+      <p>This page explains the deletion procedure available in the BhuLens Android app (<code>com.khetrekha.app</code>) and how to request deletion assistance if you cannot access the app. Last updated: 16 December 2026.</p>
+      <div class="meta-strip">
+        <div>
+          <span class="meta-label">Product Status</span>
+          <span>BhuLens — Independent Product</span>
+        </div>
+        <div>
+          <span class="meta-label">Android Package</span>
+          <span><code>com.khetrekha.app</code></span>
+        </div>
+        <div>
+          <span class="meta-label">Official Support Email</span>
+          <span><a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="distinction-grid" aria-label="Request submission versus deletion completion">
+      <article class="distinction-card">
+        <h2>1. Request Submission</h2>
+        <p>You can submit an authenticated deletion request inside the signed-in Android app (confirming your registered email), or email <a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a> from your registered Google account email for verified assistance if you cannot access the app.</p>
+      </article>
+      <article class="distinction-card distinction-card--teal">
+        <h2>2. Deletion Completion &amp; Retained Records</h2>
+        <p>Completing deletion marks the account deleted, anonymizes selected identity fields, and revokes account access. It is an anonymizing soft delete—it does not erase every associated server record or automatically wipe local device data.</p>
+      </article>
+    </div>
+
+    <div class="notice-box" role="note" aria-label="External deletion assistance">
       <p><strong>External deletion assistance:</strong> If you cannot sign in to the BhuLens Android app, email <a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a> from your registered Google account email with the subject <code>BhuLens Account Deletion Request</code>. Do not send account details or personal information through public GitHub issues or comments.</p>
     </div>
 
-    <section>
-      <h2>Request deletion in the app</h2>
-      <ol>
-        <li>Sign in to the BhuLens account you want deleted.</li>
-        <li>Open <strong>Profile &amp; Account</strong> and choose <strong>Delete Account</strong>.</li>
-        <li>Enter the email address associated with the signed-in account and confirm the request.</li>
-        <li>Wait for the app to report that the request succeeded. The request is authenticated and the backend checks the confirmation email against the account.</li>
+    <section class="content-section" id="in-app-steps" aria-labelledby="heading-steps">
+      <h2 id="heading-steps">Request deletion in the app</h2>
+      <ol class="steps-list">
+        <li><span>Sign in to the BhuLens account you want deleted.</span></li>
+        <li><span>Open <strong>Profile &amp; Account</strong> and choose <strong>Delete Account</strong>.</span></li>
+        <li><span>Enter the email address associated with the signed-in account and confirm the request.</span></li>
+        <li><span>Wait for the app to report that the request succeeded. The request is authenticated and the backend checks the confirmation email against the account.</span></li>
       </ol>
       <p>This flow marks the account deleted, anonymizes selected identity fields, and revokes account access. It does not erase every associated server record or automatically wipe this device.</p>
     </section>
 
-    <section>
-      <h2>What the existing deletion flow changes</h2>
-      <ul>
-        <li><span class="label">Anonymized:</span> the backend clears the account email and display-name fields and replaces the Google subject in <code>user_identities</code> with a synthetic <code>deleted:&lt;id&gt;</code> tombstone identifier.</li>
-        <li><span class="label">Revoked or cleared:</span> session credentials and entitlements are revoked; Beta membership is revoked; FCM fields are cleared.</li>
-        <li><span class="label">Retained pseudonymous quota continuity record:</span> to preserve lifetime village and Khatauni PDF quota accounting and prevent repeated complimentary quota resets via account deletion and re-registration, the backend creates or updates a record in <code>quota_consumption_tombstones</code> containing only a dedicated server-keyed <code>HMAC-SHA256</code> digest of the Google account subject (<code>subject_digest</code>), key version, cumulative village and Khatauni PDF download counts, deletion count, creation/deletion timestamps, and a 12-month UTC expiry timestamp. It stores no email, display name, or raw Google identity data, though it is <em>pseudonymous</em> (not completely anonymous) because the same verified Google identity remains linkable through the keyed digest under the active server secret. The normal retention period is <strong>12 months from tombstone creation</strong>; expiry makes the record <strong>eligible for manual review</strong> (not automatic deletion), and it continues to support quota continuity while awaiting review. Any eventual deletion is subject to the applicable manual review and deletion process (manual-review deletion authority remains pending owner configuration).</li>
-        <li><span class="label">Other retained server records:</span> linked device/install records and session history, purchase records, village reservation/download ledger rows, bug reports and attachment records, and security/audit history are not deleted by this flow. The retention schedule, backups, and purge timing remain subject to owner and legal review.</li>
-        <li><span class="label">Still on this device:</span> the app-generated <code>deviceInstallId</code>, local Room database <code>khetrekha.db</code>, saved local data, map/tile caches, and other local preferences remain. Clear app storage or uninstall separately if you also want to remove local app data; this does not remove server records.</li>
+    <section class="content-section" id="what-changes" aria-labelledby="heading-changes">
+      <h2 id="heading-changes">What the existing deletion flow changes (Deleted vs. Retained)</h2>
+      <ul class="outcome-list">
+        <li class="outcome-item">
+          <span class="outcome-badge">Anonymized</span>
+          <p>The backend clears the account email and display-name fields and replaces the Google subject in <code>user_identities</code> with a synthetic <code>deleted:&lt;id&gt;</code> tombstone identifier.</p>
+        </li>
+        <li class="outcome-item">
+          <span class="outcome-badge">Revoked or Cleared</span>
+          <p>Session credentials and entitlements are revoked; Beta membership is revoked; FCM fields are cleared.</p>
+        </li>
+        <li class="outcome-item outcome-item--highlight">
+          <span class="outcome-badge">Retained — Pseudonymous Quota-Continuity Record</span>
+          <p>To preserve lifetime village and Khatauni PDF quota accounting and prevent repeated complimentary quota resets via account deletion and re-registration, the backend creates or updates a record in <code>quota_consumption_tombstones</code> containing only a dedicated server-keyed <code>HMAC-SHA256</code> digest of the Google account subject (<code>subject_digest</code>), key version, cumulative village and Khatauni PDF download counts, deletion count, creation/deletion timestamps, and a 12-month UTC expiry timestamp. It stores no email, display name, or raw Google identity data, though it is <em>pseudonymous</em> (not completely anonymous) because the same verified Google identity remains linkable through the keyed digest under the active server secret. The normal retention period is <strong>12 months from tombstone creation</strong>; expiry makes the record <strong>eligible for manual review</strong> (not automatic deletion), and it continues to support quota continuity while awaiting review. Destructive deletion of tombstones is currently disabled in the Owner Console until a safe quota-continuity policy is approved.</p>
+        </li>
+        <li class="outcome-item">
+          <span class="outcome-badge">Other Retained Server Records</span>
+          <p>Linked device/install records and session history, purchase records, village reservation/download ledger rows, bug reports and attachment records, and security/audit history are not deleted by this flow. The retention schedule, backups, and purge timing remain subject to owner and legal review.</p>
+        </li>
+        <li class="outcome-item">
+          <span class="outcome-badge">Still on This Device</span>
+          <p>The app-generated <code>deviceInstallId</code>, local Room database <code>khetrekha.db</code>, saved local data, map/tile caches, and other local preferences remain. Clear app storage or uninstall separately if you also want to remove local app data; this does not remove server records.</p>
+        </li>
       </ul>
     </section>
 
-    <section>
-      <h2>If you cannot use the app</h2>
+    <section class="content-section" id="external-assistance" aria-labelledby="heading-external">
+      <h2 id="heading-external">If you cannot use the app</h2>
       <p>If you cannot sign in to the BhuLens app, send an account deletion request to our official support email at <a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a> from the email address associated with your BhuLens account. Requests are verified before processing.</p>
       <p>For full details about BhuLens data handling, see the <a href="index.html">Privacy Policy</a>.</p>
+      <div class="action-row">
+        <a class="btn-primary" href="mailto:bhulenssupport@gmail.com?subject=BhuLens%20Account%20Deletion%20Request">Email Support (bhulenssupport@gmail.com)</a>
+        <a class="btn-secondary" href="index.html">&larr; Back to Privacy Centre</a>
+      </div>
     </section>
 
-    <footer>BhuLens — Independent Product • &copy; 2026 BhuLens</footer>
+    <footer class="site-footer">
+      <p><strong>BhuLens — Independent Product</strong> &middot; &copy; 2026 BhuLens</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Privacy Policy</a>
+        <a href="account-deletion.html">Account &amp; Data Deletion</a>
+        <a href="mailto:bhulenssupport@gmail.com">bhulenssupport@gmail.com</a>
+      </nav>
+    </footer>
   </main>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("nav-toggle");
+      var drawer = document.getElementById("mobile-nav");
+      if (toggle && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+        toggle.addEventListener("click", function () {
+          var isOpen = drawer.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+        drawer.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", closeDrawer);
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+            closeDrawer();
+            toggle.focus();
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
