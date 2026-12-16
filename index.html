@@ -828,7 +828,7 @@
       </article>
       <article class="summary-card">
         <h2><span class="summary-dot" aria-hidden="true"></span>SDKs &amp; AI Boundaries</h2>
-        <p>Firebase Analytics is deactivated. Crashlytics, Performance Monitoring, FCM, and Free-tier AdMob + UMP Consent are active (PRO is ad-free). Gemini AI is disabled locally; production disablement awaits live verification.</p>
+        <p>Firebase Analytics is deactivated. Crashlytics, Performance Monitoring, FCM, and Free-tier AdMob + UMP Consent are active (PRO is ad-free). Gemini AI is currently disabled in the Android Public app and production backend; Gemini AI requests are not currently processed.</p>
       </article>
       <article class="summary-card">
         <h2><span class="summary-dot summary-dot--blue" aria-hidden="true"></span>12-Month Quota Continuity</h2>
@@ -953,7 +953,7 @@
             <li><strong>Push notifications (FCM):</strong> When Firebase Cloud Messaging generates or rotates a device registration token and a user session is active, the app registers the FCM token with the backend (<code>/v1/notifications/fcm-token</code>) so announcements and updates can be delivered.</li>
             <li><strong>Crash diagnostics &amp; performance telemetry:</strong> Firebase Crashlytics and Firebase Performance Monitoring are integrated in the Public Android app to diagnose crashes and measure app/network latency. Firebase Analytics is deactivated in the manifest.</li>
             <li><strong>Advertising &amp; consent (Free tier only):</strong> Google AdMob and Google User Messaging Platform (UMP) are integrated for Free-tier users (PRO users are strictly ad-free). AdMob is initialized lazily after UMP consent checks and may access Advertising ID / AdServices signals per the merged Public release manifest.</li>
-            <li><strong>AI Assistant (Google Gemini) — Disabled in Current Implementation:</strong> Gemini AI is <strong>not</strong> an active feature in the current local Android Public client (<code>IS_GEMINI_AI_ENABLED = false</code>) or backend implementation (<code>GEMINI_AI_ENABLED</code> defaults to <code>false</code>, failing closed with HTTP 503). Production backend disablement is pending deployment and live verification; therefore, we do not claim production Gemini processing has stopped until that deployment is verified live.</li>
+            <li><strong>AI Assistant (Google Gemini) — Currently Disabled:</strong> Gemini AI is currently disabled in both the BhuLens Android Public application (<code>IS_GEMINI_AI_ENABLED = false</code>) and the production backend (<code>GEMINI_AI_ENABLED</code> defaults to <code>false</code>, failing closed with HTTP 503). Gemini AI requests are not currently processed or transmitted to Google Gemini.</li>
           </ul>
           <p>App-authored production API calls are configured to use HTTPS and the main Android network security configuration blocks cleartext traffic. This source-level setting does not independently verify every Google or other provider SDK connection. See <a href="#security">Data Security Practices</a>; universal in-transit encryption has not been independently verified.</p>
         </section>
@@ -1007,8 +1007,8 @@
                   <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Privacy</a>; <a href="https://developers.google.com/admob/android/privacy" target="_blank" rel="noopener noreferrer">AdMob UMP Guidance</a></td>
                 </tr>
                 <tr>
-                  <td><strong>Google Gemini API (Disabled Locally; Prod Deploy Pending)</strong></td>
-                  <td>Disabled by default in current local Android Public client and backend (<code>GEMINI_AI_ENABLED=false</code>, fails closed with HTTP 503). Not an active user feature; production disablement awaits deployment and live verification.</td>
+                  <td><strong>Google Gemini API (Currently Disabled)</strong></td>
+                  <td>Currently disabled in both the BhuLens Android Public application and production backend (<code>GEMINI_AI_ENABLED=false</code>, fails closed with HTTP 503). Not an active user feature; Gemini AI requests are not currently processed.</td>
                   <td><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API Terms</a></td>
                 </tr>
               </tbody>
